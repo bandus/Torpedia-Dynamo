@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Local.props (not in the repository) can set GameAssemblies and LoaderFolder for your machine. See README.md. -->
+  <Import Project="..\Local.props" Condition="Exists('..\Local.props')" />
+  <PropertyGroup>
+    <AssemblyName>TorpediaDynamo</AssemblyName>
+    <RootNamespace>TorpediaDynamo</RootNamespace>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>0.1.0</Version>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\mod\Code\</OutputPath>
+    <!-- Folder holding Torpedia.dll and the Brutal.*.dll files. -->
+    <GameAssemblies Condition="'$(GameAssemblies)' == ''">..\lib\game</GameAssemblies>
+    <!-- Folder holding TorpediaML.Loader.dll and 0Harmony.dll. -->
+    <LoaderFolder Condition="'$(LoaderFolder)' == ''">..\lib\loader</LoaderFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameAssemblies)\Torpedia.dll" Private="false" />
+    <Reference Include="$(GameAssemblies)\Brutal.*.dll" Private="false" />
+    <Reference Include="$(LoaderFolder)\TorpediaML.Loader.dll" Private="false" />
+    <Reference Include="$(LoaderFolder)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+id = "dynamo"
+name = "Torpedia Dynamo"
+version = "0.1.0"
+version_message = """
+Crew can now switch generators on and off as the batteries need it.
+
+Right-click a Steam Generator, Diesel Generator or Nuclear Reactor and choose Automatic. A free crew member switches it on when the batteries run low and off when they are nearly full. If it is empty, fuel is ordered first.
+
+Generators you do not set to Automatic work as before. The two battery levels are in the mod's settings.
+"""
+author = "Bandus"
+description = "Set a generator to Automatic, and your crew switch it on when the batteries run low and off when they are nearly full."
+assets = []
+
+[torpediaml]
+required_version = "0.6.0"
+
+[torpediaml.github]
+url = "https://github.com/bandus/Torpedia-Dynamo"
